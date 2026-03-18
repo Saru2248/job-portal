@@ -1,0 +1,11 @@
+companyName,position,jobDescription,location,salary,stage,appliedDate,url
+Google,Software Engineer,Build scalable systems using Go and distributed technologies,Mountain View CA,$150000-$200000,APPLIED,2024-01-15,https://careers.google.com/jobs/123
+Microsoft,Senior Full Stack Developer,Work on Azure cloud services using TypeScript and React,Redmond WA,$140000-$180000,SCREEN,2024-01-20,https://careers.microsoft.com/jobs/456
+Amazon,Backend Engineer,Design and implement RESTful APIs using Node.js,Seattle WA,$130000-$170000,SAVED,2024-01-25,https://amazon.jobs/en/jobs/789
+Meta,Frontend Engineer,Build user interfaces with React and GraphQL,Menlo Park CA,$160000-$210000,OA,2024-01-18,https://www.metacareers.com/jobs/123
+Apple,iOS Developer,Develop native iOS applications using Swift,Cupertino CA,$145000-$195000,TECH,2024-01-22,https://jobs.apple.com/en-us/details/123
+Netflix,Data Engineer,Build data pipelines using Python and Spark,Los Gatos CA,$155000-$205000,HM,2024-01-16,https://jobs.netflix.com/jobs/123
+Uber,DevOps Engineer,Manage Kubernetes infrastructure and CI/CD pipelines,San Francisco CA,$140000-$185000,OFFER,2024-01-12,https://www.uber.com/careers/list/123
+Airbnb,Product Manager,Lead product development for booking platform,San Francisco CA,$150000-$200000,SAVED,2024-01-28,https://careers.airbnb.com/positions/123
+Stripe,Backend Engineer,Build payment processing systems,San Francisco CA,$160000-$210000,APPLIED,2024-01-19,https://stripe.com/jobs/listing/123
+Salesforce,Cloud Architect,Design enterprise cloud solutions,San Francisco CA,$170000-$220000,SCREEN,2024-01-14,https://salesforce.wd1.myworkdayjobs.com/123

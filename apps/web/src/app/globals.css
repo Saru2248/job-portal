@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+}
+
+/* Fix for dropdown select options visibility */
+select {
+  color: #1f2937;
+  /* gray-800 */
+  background-color: white;
+}
+
+select option {
+  color: #1f2937;
+  /* gray-800 - dark text */
+  background-color: white;
+  /* white background */
+  padding: 8px;
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+  background-color: #3b82f6;
+  /* blue-600 */
+  color: white;
+}
+
+/* Fix for input and textarea text visibility */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="url"],
+input[type="search"],
+textarea {
+  color: #1f2937 !important;
+  /* gray-800 - dark text */
+  background-color: white !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+  /* gray-400 - lighter placeholder */
+  opacity: 1;
+}
+
+input:focus,
+textarea:focus {
+  color: #1f2937 !important;
+  /* Ensure dark text on focus */
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

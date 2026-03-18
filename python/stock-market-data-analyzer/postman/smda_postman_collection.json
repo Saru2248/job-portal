@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "SMDA Postman Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Refresh AAPL",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:8000/refresh/AAPL"
+        }
+      }
+    },
+    {
+      "name": "Chart AAPL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/chart/AAPL"
+        }
+      }
+    },
+    {
+      "name": "Backtest SMA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"ticker\": \"AAPL\" }"
+        },
+        "url": {
+          "raw": "http://localhost:8000/backtest/sma"
+        }
+      }
+    }
+  ]
+}

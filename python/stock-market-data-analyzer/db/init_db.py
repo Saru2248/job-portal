@@ -1,0 +1,11 @@
+import sqlite3, pathlib
+DB_PATH = pathlib.Path("db/market.db")
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+schema = open("db/schema.sql").read()
+con = sqlite3.connect(str(DB_PATH))
+cur = con.cursor()
+cur.executescript(schema)
+cur.execute("INSERT OR IGNORE INTO symbols (ticker,name,exchange,currency) VALUES (?,?,?,?)", ("AAPL","Apple Inc.","NASDAQ","USD"))
+con.commit()
+con.close()
+print("Initialized DB at", DB_PATH)

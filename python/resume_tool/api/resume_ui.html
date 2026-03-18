@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Screening Dashboard</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        h1 { font-size: 32px; margin-bottom: 20px; }
+        .card {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+        button {
+            padding: 10px 18px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 12px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        pre {
+            background: #eee;
+            padding: 15px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📊 Resume Screening Dashboard</h1>
+
+<!-- Create Job -->
+<div class="card">
+    <h2>Create Job</h2>
+
+    <input id="title" placeholder="Job Title" />
+    <textarea id="jd" placeholder="Job Description"></textarea>
+    <input id="must" placeholder="Must Have Skills (comma separated)" />
+    <input id="exp" placeholder="Minimum Experience in Years" />
+
+    <button onclick="createJob()">Create Job</button>
+
+    <pre id="job_result"></pre>
+</div>
+
+<!-- Upload Resume -->
+<div class="card">
+    <h2>Upload Resume</h2>
+
+    <input id="candidate_id" placeholder="Candidate ID (Example: c1)" />
+    <input type="file" id="file" />
+
+    <button onclick="uploadResume()">Upload Resume</button>
+
+    <pre id="upload_result"></pre>
+</div>
+
+<!-- Rank Candidates -->
+<div class="card">
+    <h2>Rank Candidates</h2>
+
+    <input id="rank_job_id" placeholder="Enter Job ID returned from Create Job" />
+
+    <button onclick="rankCandidates()">Rank Candidates</button>
+
+    <pre id="rank_result"></pre>
+</div>
+
+<script>
+
+// ---------------- CREATE JOB ----------------
+async function createJob() {
+    const body = {
+        title: document.getElementById("title").value,
+        jd_text: document.getElementById("jd").value,
+        must_have: document.getElementById("must").value.split(",").map(s => s.trim()),
+        min_exp_years: parseFloat(document.getElementById("exp").value)
+    };
+
+    const res = await fetch("http://127.0.0.1:8000/job/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+    });
+
+    document.getElementById("job_result").textContent = await res.text();
+}
+
+
+
+// ---------------- UPLOAD RESUME ----------------
+async function uploadResume() {
+    const formData = new FormData();
+    formData.append("candidate_id", document.getElementById("candidate_id").value);
+    formData.append("file", document.getElementById("file").files[0]);
+
+    const res = await fetch("http://127.0.0.1:8000/resume/upload", {
+        method: "POST",
+        body: formData
+    });
+
+    document.getElementById("upload_result").textContent = await res.text();
+}
+
+
+
+// ---------------- RANK CANDIDATES ----------------
+async function rankCandidates() {
+    const jobId = document.getElementById("rank_job_id").value;
+
+    const res = await fetch(`http://127.0.0.1:8000/rank/${jobId}`, {
+        method: "POST"
+    });
+
+    document.getElementById("rank_result").textContent = await res.text();
+}
+
+</script>
+
+</body>
+</html>

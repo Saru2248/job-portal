@@ -1,0 +1,8 @@
+FastAPI
+uvicorn
+sqlite3
+pydantic
+python-multipart
+requests
+pytest
+pytest-asyncio

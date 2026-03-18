@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "Email Automation API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Create Contact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Student A\", \"email\": \"student@example.com\", \"timezone\": \"Asia/Kolkata\"}"
+        },
+        "url": "{{base_url}}/contacts"
+      }
+    },
+    {
+      "name": "Create Template",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Demo\", \"subject\": \"Hello {{name}}\", \"body_md\": \"Hi {{name}}\"}"
+        },
+        "url": "{{base_url}}/templates"
+      }
+    },
+    {
+      "name": "Create Campaign",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Camp\",\"template_id\":\"<TEMPLATE_ID>\",\"sender_name\":\"Coach\",\"sender_email\":\"coach@example.com\"}"
+        },
+        "url": "{{base_url}}/campaigns"
+      }
+    },
+    {
+      "name": "Create Reminder",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"DemoR\",\"contact_id\":\"<CONTACT_ID>\",\"campaign_id\":\"<CAMPAIGN_ID>\",\"start_at_utc\":\"2025-12-07T12:00:00Z\",\"rrule\":null}"
+        },
+        "url": "{{base_url}}/reminders"
+      }
+    },
+    {
+      "name": "List Messages",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/messages"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#020617; color:#e5e7eb; }
+main { padding: 24px; }
+button { padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+table { background: #041024; color: #e5e7eb; }
